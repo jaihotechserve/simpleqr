@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Create beautiful, customizable QR codes for free with SimpleQR by Jaiho TechServe.">
+  <title>SimpleQR — QR codes, made simple</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+  <script defer src="https://unpkg.com/html5-qrcode@2.3.9/html5-qrcode.min.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="SimpleQR home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>Simple<span>QR</span></strong><small>by Jaiho TechServe</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="create"><span class="nav-icon">✳</span><span>Create QR</span><kbd>1</kbd></button>
+        <button class="nav-link" data-view="templates"><span class="nav-icon">▦</span><span>Templates</span></button>
+        <button class="nav-link" data-view="scanner"><span class="nav-icon">⌗</span><span>QR scanner</span><span class="nav-tag">NEW</span></button>
+        <button class="nav-link" data-view="history"><span class="nav-icon">◷</span><span>Recent designs</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-spark">✦</span><strong>Made to connect.</strong><p>Thoughtful QR codes for the things that matter.</p></div>
+        <div class="sidebar-footer"><span class="status-dot"></span> Free browser-based tool</div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="home">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Create QR</strong></div>
+        <div class="topbar-right"><span class="privacy-pill"><span>●</span> Your data stays on this device</span><button class="help-button" id="helpButton" aria-label="Help">?</button></div>
+      </header>
+
+      <section class="view active" id="view-create">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR NEXT CONNECTION STARTS HERE</div><h1>Make a QR code <span>that feels like you.</span></h1><p>Create, customize and download a polished QR code in seconds.</p></div>
+          <div class="heading-actions"><button class="button button-quiet" id="resetButton">↺ <span>Start over</span></button><button class="button button-dark" id="saveDesignButton">♡ <span>Save design</span></button></div>
+        </div>
+
+        <div class="builder-layout">
+          <section class="editor-panel panel">
+            <div class="panel-top"><div><span class="step-chip">01</span><div><h2>QR content</h2><p>What should this code open?</p></div></div><span class="required-note">REQUIRED</span></div>
+            <div class="content-tabs" role="tablist" aria-label="QR content type">
+              <button class="content-tab active" data-type="url" role="tab">↗ <span>Website</span></button>
+              <button class="content-tab" data-type="text" role="tab">T <span>Text</span></button>
+              <button class="content-tab" data-type="wifi" role="tab">⌁ <span>Wi-Fi</span></button>
+              <button class="content-tab" data-type="email" role="tab">✉ <span>Email</span></button>
+              <button class="content-tab" data-type="phone" role="tab">⌕ <span>Phone</span></button>
+              <button class="content-tab" data-type="contact" role="tab">♙ <span>Contact</span></button>
+            </div>
+            <div class="content-fields" id="contentFields">
+              <label class="field-label" for="websiteInput">Website URL</label>
+              <div class="input-wrap"><span class="input-prefix">↗</span><input id="websiteInput" type="url" placeholder="https://yourwebsite.com" value="https://jaihodigital.com" autocomplete="url"><button class="input-clear" id="clearWebsite" aria-label="Clear URL">×</button></div>
+              <div class="field-hint">Include https:// for the best scanning experience.</div>
+            </div>
+
+            <div class="section-divider"></div>
+            <div class="section-heading"><div><span class="step-chip">02</span><div><h2>Choose a style</h2><p>Start with a look you love.</p></div></div><button class="text-action" data-view="templates">View all templates ↗</button></div>
+            <div class="template-grid" id="quickTemplates">
+              <button class="template-card selected" data-template="classic"><span class="template-art art-classic"><i></i></span><span><strong>Classic</strong><small>Clean & timeless</small></span><span class="template-check">✓</span></button>
+              <button class="template-card" data-template="fresh"><span class="template-art art-fresh"><i></i></span><span><strong>Fresh</strong><small>Bright & friendly</small></span></button>
+              <button class="template-card" data-template="midnight"><span class="template-art art-midnight"><i></i></span><span><strong>Midnight</strong><small>Bold & modern</small></span></button>
+              <button class="template-card" data-template="warm"><span class="template-art art-warm"><i></i></span><span><strong>Warm</strong><small>Soft & welcoming</small></span></button>
+            </div>
+
+            <div class="section-divider"></div>
+            <div class="section-heading"><div><span class="step-chip">03</span><div><h2>Make it yours</h2><p>Fine-tune the details.</p></div></div><button class="collapse-toggle" id="customizeToggle" aria-expanded="true">Hide options ↑</button></div>
+            <div class="customize-content" id="customizeContent">
+              <div class="control-block">
+                <div class="control-title"><label>QR pattern</label><span>Pick a dot style</span></div>
+                <div class="shape-options" id="dotStyles">
+                  <button class="shape-option selected" data-dot="square" aria-label="Square dots"><span class="dot-preview square-dots"></span><small>Square</small></button>
+                  <button class="shape-option" data-dot="rounded" aria-label="Rounded dots"><span class="dot-preview rounded-dots"></span><small>Rounded</small></button>
+                  <button class="shape-option" data-dot="dots" aria-label="Circular dots"><span class="dot-preview circle-dots"></span><small>Dots</small></button>
+                  <button class="shape-option" data-dot="classy" aria-label="Classy dots"><span class="dot-preview classy-dots"></span><small>Classy</small></button>
+                  <button class="shape-option" data-dot="extra-rounded" aria-label="Extra rounded dots"><span class="dot-preview extra-dots"></span><small>Soft</small></button>
+                </div>
+              </div>
+              <div class="control-block"><div class="control-title"><label for="colorMode">QR color finish</label><span>Solid or gradient</span></div><select id="colorMode" class="select-input"><option value="solid">Solid color</option><option value="gradient">Linear gradient</option></select></div>
+              <div class="color-row">
+                <div class="control-block"><div class="control-title"><label for="foregroundColor">QR color</label><span>Foreground</span></div><div class="color-input"><input type="color" id="foregroundColor" value="#17231d"><span id="foregroundHex">#17231D</span></div></div>
+                <div class="control-block"><div class="control-title"><label for="backgroundColor">Background</label><span>Canvas</span></div><div class="color-input"><input type="color" id="backgroundColor" value="#ffffff"><span id="backgroundHex">#FFFFFF</span></div></div>
+              </div>
+              <div class="control-block gradient-extra" id="gradientExtra" hidden><div class="control-title"><label for="gradientEnd">Gradient end color</label><span>Second color</span></div><div class="color-input"><input type="color" id="gradientEnd" value="#76a64e"><span id="gradientEndHex">#76A64E</span></div></div>
+              <div class="control-block"><div class="control-title"><label for="eyeStyle">Corner style</label><span>Finder pattern</span></div><select id="eyeStyle" class="select-input"><option value="square">Square corners</option><option value="extra-rounded">Rounded corners</option><option value="dot">Circular corners</option></select></div>
+              <div class="control-block"><div class="control-title"><label>Center logo</label><span>Optional · PNG or JPG</span></div><div class="logo-upload" id="logoDrop"><div class="logo-icon">＋</div><div><strong id="logoFileName">Add your logo</strong><small>Place your brand in the centre of the QR</small></div><button class="button button-small button-outline" id="uploadLogoButton">Browse</button><input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" hidden></div><button class="remove-logo" id="removeLogo" hidden>Remove logo</button></div>
+              <div class="section-divider slim"></div>
+              <div class="control-block"><div class="control-title"><label>Frame & layout</label><span>Give your QR a finish</span></div><div class="frame-options" id="frameOptions">
+                <button class="frame-option selected" data-frame="none"><span class="frame-thumb frame-none"><i></i></span><small>None</small></button>
+                <button class="frame-option" data-frame="simple"><span class="frame-thumb frame-simple"><i></i></span><small>Outline</small></button>
+                <button class="frame-option" data-frame="scan"><span class="frame-thumb frame-scan"><i></i></span><small>Scan me</small></button>
+                <button class="frame-option" data-frame="bold"><span class="frame-thumb frame-bold"><i></i></span><small>Bold card</small></button>
+                <button class="frame-option" data-frame="ticket"><span class="frame-thumb frame-ticket"><i></i></span><small>Ticket</small></button>
+              </div></div>
+              <div class="control-block text-controls"><div class="control-title"><label>Frame text</label><span>Optional</span></div><input class="text-input" id="frameTitle" maxlength="42" placeholder="e.g. Scan to visit our website" value="Scan to explore"><div class="text-input-row"><input class="text-input" id="frameSubtitle" maxlength="54" placeholder="Add a short supporting line" value="Point your camera here"><select id="textPosition" class="select-input compact-select"><option value="bottom">Below</option><option value="top">Above</option></select></div><div class="field-hint">Text is included in your downloaded design.</div></div>
+              <div class="control-block"><div class="control-title"><label for="errorLevel">Scan reliability</label><span>Recommended: High with logo</span></div><select id="errorLevel" class="select-input"><option value="H">High · 30% recovery</option><option value="Q">Quality · 25% recovery</option><option value="M">Balanced · 15% recovery</option><option value="L">Compact · 7% recovery</option></select></div>
+            </div>
+          </section>
+
+          <aside class="preview-column">
+            <div class="preview-panel panel">
+              <div class="preview-header"><div><span class="live-dot"></span><strong>Live preview</strong></div><button class="icon-button" id="previewExpand" title="Preview size">⤢</button></div>
+              <div class="preview-canvas-area" id="previewCanvasArea">
+                <div class="design-card frame-none" id="designCard">
+                  <div class="design-eyebrow" id="designEyebrow">YOUR LINK, ONE SCAN AWAY</div>
+                  <div class="design-title" id="designTitle">Scan to explore</div>
+                  <div class="qr-paper" id="qrPaper"><div id="qrCode" aria-label="Generated QR code"></div></div>
+                  <div class="design-subtitle" id="designSubtitle">Point your camera here</div>
+                  <div class="design-brand" id="designBrand">MADE WITH <b>simpleQR</b></div>
+                </div>
+              </div>
+              <div class="preview-caption"><span>✦</span> Your design updates as you edit</div>
+              <div class="download-actions"><button class="button button-dark download-main" id="downloadPng">↓ <span>Download PNG</span></button><button class="button button-outline" id="downloadSvg">↓ SVG</button></div>
+              <div class="download-footnote">High-quality export · Ready to print or share</div>
+            </div>
+            <div class="tip-card"><div class="tip-icon">✦</div><div><strong>A little tip</strong><p>Keep enough contrast between your QR code and its background. Always test-scan before printing.</p></div></div>
+            <div class="privacy-card"><span class="privacy-icon">◈</span><div><strong>Private by design</strong><p>Your QR is generated in this browser. Your content and uploaded logo aren't sent to our servers.</p></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-templates">
+        <div class="page-heading"><div><div class="eyebrow">A GOOD PLACE TO START</div><h1>Find your <span>look.</span></h1><p>Pick a ready-made style, then make it your own.</p></div><button class="button button-dark" data-view="create">＋ Create a QR</button></div>
+        <div class="template-library" id="templateLibrary">
+          <button class="library-card" data-template="classic"><span class="library-preview lib-classic"><i></i><b>SCAN TO VISIT</b><small>simpleQR</small></span><span class="library-meta"><strong>Classic</strong><small>Minimal · Versatile · Timeless</small><em>Use template ↗</em></span></button>
+          <button class="library-card" data-template="fresh"><span class="library-preview lib-fresh"><i></i><b>LET'S CONNECT</b><small>simpleQR</small></span><span class="library-meta"><strong>Fresh</strong><small>Bright · Friendly · Modern</small><em>Use template ↗</em></span></button>
+          <button class="library-card" data-template="midnight"><span class="library-preview lib-midnight"><i></i><b>DISCOVER MORE</b><small>simpleQR</small></span><span class="library-meta"><strong>Midnight</strong><small>Dark · Confident · Premium</small><em>Use template ↗</em></span></button>
+          <button class="library-card" data-template="warm"><span class="library-preview lib-warm"><i></i><b>SCAN & SAY HELLO</b><small>simpleQR</small></span><span class="library-meta"><strong>Warm</strong><small>Soft · Welcoming · Human</small><em>Use template ↗</em></span></button>
+          <button class="library-card" data-template="ocean"><span class="library-preview lib-ocean"><i></i><b>EXPLORE ONLINE</b><small>simpleQR</small></span><span class="library-meta"><strong>Ocean</strong><small>Calm · Clear · Fresh</small><em>Use template ↗</em></span></button>
+          <button class="library-card" data-template="mono"><span class="library-preview lib-mono"><i></i><b>SCAN HERE</b><small>simpleQR</small></span><span class="library-meta"><strong>Mono</strong><small>Editorial · Sharp · Simple</small><em>Use template ↗</em></span></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-scanner">
+        <div class="page-heading"><div><div class="eyebrow">READ A CODE, OPEN A CONNECTION</div><h1>QR <span>scanner.</span></h1><p>Scan with your camera or choose an image from your device.</p></div></div>
+        <div class="scanner-layout"><div class="panel scanner-panel"><div class="scanner-heading"><div class="scanner-symbol">⌗</div><div><h2>Scan a QR code</h2><p>Allow camera access when your browser asks.</p></div></div><div id="reader" class="reader-box"></div><div id="scannerStatus" class="scanner-status">Camera access works on HTTPS or localhost.</div><button id="startScanner" class="button button-dark">Start camera scanner</button><button id="scanImageButton" class="button button-outline">Scan an image</button><input type="file" id="scanImageInput" accept="image/*" hidden><button id="stopScanner" class="button button-outline" hidden>Stop camera</button></div><div class="panel scan-result-panel"><div class="result-heading"><span class="step-chip">RESULT</span><h2>Scanned content</h2><p>Your result will appear here.</p></div><div id="scanResult" class="scan-result-empty"><span>⌗</span><strong>Nothing scanned yet</strong><small>Your decoded QR content will show up here.</small></div><button class="button button-outline full-width" id="copyScanResult" disabled>Copy result</button><p class="scanner-privacy">Scanning happens locally in your browser. Images are not uploaded.</p></div></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="page-heading"><div><div class="eyebrow">YOUR WORK, ON THIS DEVICE</div><h1>Recent <span>designs.</span></h1><p>QR designs you've saved in this browser.</p></div><button class="button button-dark" data-view="create">＋ New QR</button></div>
+        <div class="history-grid" id="historyGrid"><div class="empty-state"><div class="empty-icon">◷</div><h2>No saved designs yet</h2><p>Save a QR design and it will be available here on this device.</p><button class="button button-dark" data-view="create">Create your first QR</button></div></div>
+      </section>
+
+      <footer class="site-footer"><span>© <span id="year"></span> <strong>Jaiho TechServe</strong></span><span>Simple tools. Better connections.</span><a href="https://github.com/kozakdenys/qr-code-styling" target="_blank" rel="noreferrer">Powered by QR Code Styling ↗</a></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="helpModal" hidden><div class="modal"><button class="modal-close" id="closeHelp" aria-label="Close">×</button><div class="eyebrow">A QUICK NOTE</div><h2>SimpleQR keeps it simple.</h2><p>Generate static QR codes directly in your browser. Your URL, text and uploaded logo stay on your device. No account or backend is needed.</p><ul><li>Use a short URL when possible.</li><li>Keep strong contrast and leave the quiet zone clear.</li><li>Use High error correction when adding a logo.</li><li>Test the downloaded code with a phone before printing.</li></ul><button class="button button-dark full-width" id="gotIt">Got it</button></div></div>
+</body>
+</html>
