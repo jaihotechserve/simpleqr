@@ -5,3 +5,4 @@
 @media(max-width:390px){.content-tab{font-size:9px;gap:3px}.content-tab span{font-size:8px}.content-tabs{gap:2px}.template-card{padding:6px}.template-card small{white-space:normal}.text-input-row{grid-template-columns:1fr 82px}}
 
 .preview-panel.is-expanded .preview-canvas-area{min-height:470px}.preview-panel.is-expanded .design-card{max-width:320px;min-height:390px}.preview-panel.is-expanded .qr-paper{width:240px;height:240px}
+.sponsor-button{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #dce8ce;border-radius:20px;background:#fff;color:#55773a;text-decoration:none;font-size:10px;font-weight:700;transition:background .2s,border-color .2s}.sponsor-button:hover{background:#f1f7e9;border-color:#c9dbb5}.sponsor-button:first-letter{color:#82a84e}@media(max-width:700px){.sponsor-button{font-size:0;padding:8px 10px;gap:0}.sponsor-button span{font-size:10px}}
